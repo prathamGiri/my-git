@@ -11,7 +11,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 add_library(mygit_lib 
     src/core/sha1.cpp
     src/core/zlib.cpp
+    src/core/temp_write.cpp
     src/commands/hash_object.cpp
+    src/commands/init.cpp
+    src/commands/cat_file.cpp
 )
 target_include_directories(mygit_lib
     PUBLIC  ${PROJECT_SOURCE_DIR}/include
@@ -42,6 +45,7 @@ enable_testing()
 add_executable(tests 
     tests/sha1_test.cpp
     tests/zlib_tests.cpp
+    tests/init_tests.cpp
     tests/hash_object_test.cpp
 )
 target_link_libraries(tests PRIVATE mygit_lib GTest::gtest_main)

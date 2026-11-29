@@ -32,16 +32,6 @@ TEST(HashObjectTest, UnknownOption){
     EXPECT_EQ(output, "Command Not Found\n");
 }
 
-// TEST(HashObjectTest, MoreThanTwo){
-//     testing::internal::CaptureStderr();
-//     std::vector<std::string> input = {"--stdin", "abc.txt"};
-//     int rc = hash_object(input);
-//     std::string output = testing::internal::GetCapturedStderr();
-
-//     EXPECT_EQ(rc, 1);
-//     EXPECT_EQ(output, "Usage: mygit hash-object [option] [filename / text]\n");
-// }
-
 TEST(HashObjectTest, WriteObjectSingleArg){
     testing::internal::CaptureStderr();
     std::vector<std::string> input = {"-w"};

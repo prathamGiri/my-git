@@ -1,5 +1,6 @@
 #include "mygit/sha1.hpp"
 #include "mygit/zlib.hpp"
+#include "mygit/temp_write.hpp"
 
 #include <filesystem>
 #include <iostream>
@@ -50,15 +51,13 @@ int hash_object(std::vector<std::string> &args, std::istream &input){
         }
         std::string compressed_data = zcompress(file_content);
         std::string content_hash = sha1(file_content);
-        fs::create_directory(".git/objects/"+content_hash.substr(0,2));
-        std::ofstream out(
-            ".git/objects/"
-            +content_hash.substr(0,2)
-            +"/"
-            +content_hash.substr(2,content_hash.size()-2),
-            std::ios::binary
+        std::string dir_path = ".git/objects/"+content_hash.substr(0,2);
+        fs::create_directory(dir_path);
+        temp_write(
+            dir_path, 
+            content_hash.substr(2,content_hash.size()-2), 
+            compressed_data
         );
-        out << compressed_data;
         std::cout << content_hash << "\n";
         return 0;
     }else if (args[0] == "--stdin")
