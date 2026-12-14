@@ -47,7 +47,7 @@ int cat_file(const std::vector<std::string> &args){
         );
         std::string file_content = zdecompress(compressed_con);
         auto zero_index = file_content.find('\0');
-        if(!zero_index) {
+        if(zero_index == std::string::npos) {
             std::cerr << "Object is Corrupted\n";
             return 1;
         }

@@ -12,10 +12,10 @@ add_library(mygit_lib
     src/core/sha1.cpp
     src/core/zlib.cpp
     src/core/temp_write.cpp
+    src/core/LooseOBD.cpp
     src/commands/hash_object.cpp
     src/commands/init.cpp
     src/commands/cat_file.cpp
-    
 )
 target_include_directories(mygit_lib
     PUBLIC  ${PROJECT_SOURCE_DIR}/include
