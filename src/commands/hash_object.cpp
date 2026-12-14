@@ -1,6 +1,8 @@
+#include "mygit/commands.hpp"
 #include "mygit/sha1.hpp"
 #include "mygit/zlib.hpp"
 #include "mygit/temp_write.hpp"
+#include "mygit/git_dir_paths.hpp"
 
 #include <filesystem>
 #include <iostream>
@@ -39,7 +41,7 @@ int hash_object(std::vector<std::string> &args, std::istream &input){
             std::cerr << "Usage: mygit hash-object -w [filename]\n";
             return 1;
         }
-        if (!fs::exists(".git/objects"))
+        if (!fs::exists(objects_path().string()))
         {
             std::cerr << ".git Folder not found: Use git init\n";
             return 1; 
@@ -51,7 +53,7 @@ int hash_object(std::vector<std::string> &args, std::istream &input){
         }
         std::string compressed_data = zcompress(file_content);
         std::string content_hash = sha1(file_content);
-        std::string dir_path = ".git/objects/"+content_hash.substr(0,2);
+        std::string dir_path = objects_path().string()+ "/" +content_hash.substr(0,2);
         fs::create_directory(dir_path);
         temp_write(
             dir_path, 
@@ -73,7 +75,6 @@ int hash_object(std::vector<std::string> &args, std::istream &input){
         std::cerr << "Command Not Found\n";
         return 1;
     }else {
-        
         std::string file_content;
         if(add_header(args[0], file_content)){
             std::cerr << "File not found\n";

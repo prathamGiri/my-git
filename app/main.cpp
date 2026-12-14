@@ -13,6 +13,7 @@ int main(int argc, char* argv[]){
     std::string command = argv[1];
     std::vector<std::string> args(argv+2, argv+argc); 
     if (command == "hash-object") return hash_object(args);
+    if (command == "cat-file") return cat_file(args);
     else if (command == "init") return init_fun();
 
     std::cerr << "Command Not Found\n";

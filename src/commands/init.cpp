@@ -2,7 +2,6 @@
 #include "mygit/temp_write.hpp"
 
 #include <filesystem>
-
 namespace fs = std::filesystem;
 namespace {
     std::vector<std::string> cr_dirs = {

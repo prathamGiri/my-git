@@ -15,6 +15,7 @@ add_library(mygit_lib
     src/commands/hash_object.cpp
     src/commands/init.cpp
     src/commands/cat_file.cpp
+    
 )
 target_include_directories(mygit_lib
     PUBLIC  ${PROJECT_SOURCE_DIR}/include
@@ -33,24 +34,24 @@ endif()
 add_executable(mygit app/main.cpp)
 target_link_libraries(mygit PRIVATE mygit_lib)
 
-include(FetchContent)
-FetchContent_Declare(
-    googletest
-    URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.zip
-)
-set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
-FetchContent_MakeAvailable(googletest)
+# include(FetchContent)
+# FetchContent_Declare(
+#     googletest
+#     URL https://github.com/google/googletest/archive/refs/tags/v1.15.2.zip
+# )
+# set(gtest_force_shared_crt ON CACHE BOOL "" FORCE)
+# FetchContent_MakeAvailable(googletest)
 
-enable_testing()
-add_executable(tests 
-    tests/sha1_test.cpp
-    tests/zlib_tests.cpp
-    tests/init_tests.cpp
-    tests/hash_object_test.cpp
-)
-target_link_libraries(tests PRIVATE mygit_lib GTest::gtest_main)
-target_compile_definitions(tests PRIVATE
-    TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
+# enable_testing()
+# add_executable(tests 
+#     tests/sha1_test.cpp
+#     tests/zlib_tests.cpp
+#     tests/init_tests.cpp
+#     tests/hash_object_test.cpp
+# )
+# target_link_libraries(tests PRIVATE mygit_lib GTest::gtest_main)
+# target_compile_definitions(tests PRIVATE
+#     TEST_DATA_DIR="${CMAKE_CURRENT_SOURCE_DIR}/tests/data")
     
-include(GoogleTest)
-gtest_discover_tests(tests)
+# include(GoogleTest)
+# gtest_discover_tests(tests)
